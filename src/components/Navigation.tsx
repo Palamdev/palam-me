@@ -2,19 +2,21 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const links = [
-  { name: "Projets", href: "#projets" },
-  { name: "Parcours", href: "#parcours" },
-  { name: "Contact", href: "#contact" },
-];
+import { t, type Locale } from "@/lib/i18n";
 
 interface NavigationProps {
   dark: boolean;
   onToggleDark: () => void;
+  locale: Locale;
+  onToggleLocale: () => void;
 }
 
-export default function Navigation({ dark, onToggleDark }: NavigationProps) {
+export default function Navigation({ dark, onToggleDark, locale, onToggleLocale }: NavigationProps) {
+  const links = [
+    { name: t(locale, "nav.projects"), href: "#projets" },
+    { name: t(locale, "nav.parcours"), href: "#parcours" },
+    { name: t(locale, "nav.contact"), href: "#contact" },
+  ];
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -59,6 +61,15 @@ export default function Navigation({ dark, onToggleDark }: NavigationProps) {
 
           <div className="w-[1px] h-4 bg-[var(--border)] mx-2" />
 
+          {/* Locale toggle */}
+          <button
+            onClick={onToggleLocale}
+            className="px-2 py-1 rounded-md text-xs font-mono font-medium text-muted hover:text-foreground transition-colors duration-200"
+            aria-label="Toggle language"
+          >
+            {locale === "fr" ? "EN" : "FR"}
+          </button>
+
           {/* Dark mode toggle */}
           <button
             onClick={onToggleDark}
@@ -83,6 +94,13 @@ export default function Navigation({ dark, onToggleDark }: NavigationProps) {
 
         {/* Mobile toggle */}
         <div className="flex items-center gap-2 md:hidden">
+          <button
+            onClick={onToggleLocale}
+            className="px-2 py-1 rounded-md text-xs font-mono font-medium text-muted"
+            aria-label="Toggle language"
+          >
+            {locale === "fr" ? "EN" : "FR"}
+          </button>
           <button
             onClick={onToggleDark}
             className="p-2 text-muted"

@@ -3,53 +3,30 @@ import { projects as hardcodedProjects } from "./projects";
 import type { Project } from "./projects";
 
 export async function getProjects(): Promise<Project[]> {
+  // Always use hardcoded projects as source of truth for order and content
+  // DB projects only used for admin-edited fields
   try {
-    const dbProjects = await prisma.project.findMany({
-      orderBy: { sortOrder: "asc" },
+    const dbProjects = await prisma.project.findMany();
+    const dbMap = new Map(dbProjects.map((p) => [p.slug, p]));
+
+    return hardcodedProjects.map((hp) => {
+      const db = dbMap.get(hp.slug);
+      if (!db) return hp;
+      return {
+        ...hp,
+        // Override with DB values if admin edited them
+        description: db.description || hp.description,
+        longDescription: db.longDescription || hp.longDescription,
+        video: db.video || hp.video,
+        visibility: db.visibility || hp.visibility,
+      };
     });
-    if (dbProjects.length === 0) return hardcodedProjects;
-    return dbProjects.map((p) => ({
-      slug: p.slug,
-      title: p.title,
-      subtitle: p.subtitle,
-      description: p.description,
-      longDescription: p.longDescription,
-      tags: JSON.parse(p.tags) as string[],
-      year: p.year,
-      status: p.status,
-      type: p.type,
-      link: p.link || undefined,
-      gradient: p.gradient,
-      video: p.video || undefined,
-      features: JSON.parse(p.features) as string[],
-      visibility: p.visibility,
-    }));
   } catch {
     return hardcodedProjects;
   }
 }
 
 export async function getProjectBySlug(slug: string): Promise<Project | undefined> {
-  try {
-    const p = await prisma.project.findUnique({ where: { slug } });
-    if (!p) return hardcodedProjects.find((hp) => hp.slug === slug);
-    return {
-      slug: p.slug,
-      title: p.title,
-      subtitle: p.subtitle,
-      description: p.description,
-      longDescription: p.longDescription,
-      tags: JSON.parse(p.tags) as string[],
-      year: p.year,
-      status: p.status,
-      type: p.type,
-      link: p.link || undefined,
-      gradient: p.gradient,
-      video: p.video || undefined,
-      features: JSON.parse(p.features) as string[],
-      visibility: p.visibility,
-    };
-  } catch {
-    return hardcodedProjects.find((hp) => hp.slug === slug);
-  }
+  const all = await getProjects();
+  return all.find((p) => p.slug === slug);
 }

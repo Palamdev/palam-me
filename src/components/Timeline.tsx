@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { t, type Locale } from "@/lib/i18n";
 
 const experiences = [
   {
@@ -81,7 +82,7 @@ const catConfig = {
   creative: { label: "Créatif", color: "from-emerald-500 to-teal-400" },
 };
 
-export default function Timeline() {
+export default function Timeline({ locale }: { locale: Locale }) {
   return (
     <section id="parcours" className="max-w-6xl mx-auto px-6 md:px-12 py-24 md:py-32">
       {/* Section divider */}
@@ -95,10 +96,10 @@ export default function Timeline() {
         className="mb-16"
       >
         <span className="font-mono text-xs uppercase tracking-widest mb-4 block text-gradient">
-          Parcours
+          {t(locale, "timeline.label")}
         </span>
         <h2 className="font-sans text-4xl md:text-5xl font-semibold tracking-heading leading-tight">
-          20 ans de création
+          {t(locale, "timeline.title")}
         </h2>
         <div className="gradient-line max-w-[80px] mt-4" />
       </motion.div>
@@ -112,17 +113,17 @@ export default function Timeline() {
             viewport={{ once: true }}
             className="font-sans text-sm font-medium text-muted uppercase tracking-widest mb-8 pb-3 border-b border-[var(--border)]"
           >
-            Expériences
+            {t(locale, "timeline.experiences")}
           </motion.h3>
 
           <div className="space-y-0">
             {experiences.map((exp, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.4, delay: i * 0.04 }}
+                transition={{ duration: 0.5, delay: i * 0.06 }}
                 className="group py-5 border-b border-[var(--border)] last:border-0 hover:bg-[var(--surface)]/50 px-3 -mx-3 rounded-lg transition-colors duration-200"
               >
                 <div className="flex items-start justify-between gap-4">
@@ -154,17 +155,17 @@ export default function Timeline() {
             viewport={{ once: true }}
             className="font-sans text-sm font-medium text-muted uppercase tracking-widest mb-8 pb-3 border-b border-[var(--border)]"
           >
-            Formations
+            {t(locale, "timeline.formations")}
           </motion.h3>
 
           <div className="space-y-0 mb-14">
             {formations.map((f, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.04 }}
+                transition={{ duration: 0.5, delay: i * 0.06 }}
                 className="group py-5 border-b border-[var(--border)] last:border-0 flex items-start justify-between gap-4 hover:bg-[var(--surface)]/50 px-3 -mx-3 rounded-lg transition-colors duration-200"
               >
                 <span className="text-sm text-foreground/80 group-hover:text-foreground transition-colors">
@@ -183,20 +184,21 @@ export default function Timeline() {
             viewport={{ once: true }}
             className="font-sans text-sm font-medium text-muted uppercase tracking-widest mb-8 pb-3 border-b border-[var(--border)]"
           >
-            Outils & Skills
+            {t(locale, "timeline.skills")}
           </motion.h3>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="space-y-5"
-          >
-            {(Object.keys(catConfig) as Array<keyof typeof catConfig>).map((cat) => {
+          <div className="space-y-5">
+            {(Object.keys(catConfig) as Array<keyof typeof catConfig>).map((cat, catIndex) => {
               const catSkills = skills.filter((s) => s.cat === cat);
               if (catSkills.length === 0) return null;
               return (
-                <div key={cat}>
+                <motion.div
+                  key={cat}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: catIndex * 0.1 }}
+                >
                   <div className="flex items-center gap-2 mb-2">
                     <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${catConfig[cat].color}`} />
                     <span className="font-mono text-[10px] text-muted uppercase tracking-widest">
@@ -213,10 +215,10 @@ export default function Timeline() {
                       </span>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

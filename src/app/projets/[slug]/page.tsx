@@ -4,9 +4,10 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import type { Project } from "@/lib/projects";
-import ProjectMockup from "@/components/ProjectMockup";
 import CustomCursor from "@/components/CustomCursor";
+import PageTransition from "@/components/PageTransition";
 
 export default function ProjectPage() {
   const params = useParams();
@@ -31,16 +32,18 @@ export default function ProjectPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-foreground/50 font-mono">Chargement...</p>
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-48 h-[2px] bg-[var(--border)] rounded-full overflow-hidden">
+          <div className="h-full preloader-bar rounded-full w-1/2" />
+        </div>
       </div>
     );
   }
 
   if (!project) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-foreground/50">Projet introuvable.</p>
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-muted font-mono text-sm">Projet introuvable.</p>
       </div>
     );
   }
@@ -50,94 +53,156 @@ export default function ProjectPage() {
       <CustomCursor />
       <div className="noise-overlay" />
 
-      {/* Back nav */}
+      {/* Nav */}
       <motion.nav
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-5 backdrop-blur-md bg-background/80 border-b border-black/5 flex items-center justify-between"
+        className="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-4"
       >
-        <Link
-          href="/#projets"
-          className="flex items-center gap-2 font-mono text-sm text-foreground/60 hover:text-accent transition-colors"
-        >
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
-            <path
-              d="M15 10H5M5 10L10 5M5 10L10 15"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          Retour
-        </Link>
-        <span className="font-display font-bold text-lg tracking-tighter">
-          <span className="text-accent">palam</span>
-          <span className="text-violet">.me</span>
-        </span>
+        <div className="max-w-5xl mx-auto flex items-center justify-between px-5 py-2.5 rounded-full nav-glass shadow-ring">
+          <Link
+            href="/#projets"
+            className="flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground transition-colors"
+          >
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+              <path d="M15 10H5M5 10L10 5M5 10L10 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Retour
+          </Link>
+          <Link href="/" className="font-sans font-semibold text-lg tracking-heading">
+            palam<span className="text-gradient">.me</span>
+          </Link>
+        </div>
       </motion.nav>
 
-      <main className="pt-24">
-        {/* Hero */}
-        <section className="px-6 md:px-12 lg:px-24 py-16 md:py-24 relative overflow-hidden">
-          <div
-            className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-[0.07]`}
-          />
-          <div className="relative z-10 max-w-6xl mx-auto">
+      <PageTransition>
+      <main className="pt-24 bg-background">
+        {/* Hero — full width with screenshot background */}
+        <section className="relative overflow-hidden min-h-[70vh] flex items-end">
+          {/* Background: screenshot or gradient */}
+          {project.screenshot ? (
+            <>
+              <div className="absolute inset-0">
+                <Image
+                  src={project.screenshot}
+                  alt={project.title}
+                  fill
+                  className="object-cover object-top"
+                  priority
+                />
+              </div>
+              {/* Dark overlay gradient */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/20" />
+            </>
+          ) : (
+            <>
+              <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-20`} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/40" />
+            </>
+          )}
+
+          {/* Content over image */}
+          <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-12 pb-12 md:pb-16 pt-32">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <div className="flex flex-wrap items-center gap-3 mb-6">
-                <span className="font-mono text-sm text-foreground/40">
-                  {project.year}
-                </span>
-                <span className="font-mono text-xs px-3 py-1 rounded-full bg-black/5 text-foreground/40">
+              {/* Badges */}
+              <div className="flex flex-wrap items-center gap-3 mb-5">
+                <span className="font-mono text-xs text-white/40">{project.year}</span>
+                <span className="font-mono text-[11px] px-2.5 py-1 rounded-full text-white/50 bg-white/10 backdrop-blur-sm">
                   {project.type}
                 </span>
-                <span
-                  className={`font-mono text-xs px-3 py-1 rounded-full ${
-                    project.status === "En cours"
-                      ? "bg-accent/10 text-accent"
-                      : "bg-violet/10 text-violet"
-                  }`}
-                >
-                  {project.status}
+                <span className="flex items-center gap-1.5">
+                  <span className={`w-1.5 h-1.5 rounded-full ${project.status === "En cours" ? "bg-amber-400 status-dot" : "bg-emerald-400"}`} />
+                  <span className={`font-mono text-[11px] ${project.status === "En cours" ? "text-amber-400" : "text-emerald-400"}`}>
+                    {project.status}
+                  </span>
                 </span>
               </div>
 
-              <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-4">
+              {/* Title */}
+              <h1 className="font-sans text-3xl md:text-7xl lg:text-8xl font-semibold tracking-display leading-[1.05] text-white mb-3">
                 {project.title}
               </h1>
-              <p className="text-xl md:text-2xl text-foreground/50 max-w-2xl">
+              <p className="text-lg md:text-xl text-white/50 max-w-xl">
                 {project.subtitle}
               </p>
+
+              {/* Metrics inline */}
+              {project.metrics && project.metrics.length > 0 && (
+                <div className="flex items-end gap-8 mt-8">
+                  {project.metrics.map((m, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.3 + i * 0.1 }}
+                    >
+                      <span className="font-sans font-semibold text-3xl md:text-4xl tracking-display text-white">
+                        {m.value}
+                      </span>
+                      <span className="block font-mono text-[10px] text-white/30 uppercase tracking-wider mt-1">
+                        {m.label}
+                      </span>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+
+              {/* CTA */}
+              {project.link && (
+                <motion.a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                  className="inline-flex items-center gap-2 mt-8 bg-white text-black px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-white/90 transition-colors group"
+                >
+                  Visiter le site
+                  <svg width="14" height="14" viewBox="0 0 20 20" fill="none" className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                    <path d="M5 15L15 5M15 5H8M15 5V12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </motion.a>
+              )}
             </motion.div>
           </div>
         </section>
 
-        {/* Mockup showcase */}
-        <section className="px-6 md:px-12 lg:px-24 pb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 40, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="max-w-5xl mx-auto"
-          >
-            <ProjectMockup
-              gradient={project.gradient}
-              title={project.title}
-              type={project.type}
-              video={project.video}
-            />
-          </motion.div>
-        </section>
+        {/* Case Study — Problem → Solution → Result */}
+        {project.metrics && project.metrics.length > 0 && (
+          <section className="max-w-5xl mx-auto px-6 md:px-12 py-16">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                { icon: "?", label: "Le besoin", text: project.description },
+                { icon: "→", label: "La solution", text: project.longDescription.split(".").slice(0, 2).join(".") + "." },
+                { icon: "✓", label: "Le résultat", text: project.metrics.map((m) => `${m.value} ${m.label}`).join(" · ") },
+              ].map((step, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="p-6 rounded-xl shadow-border"
+                >
+                  <span className="text-2xl text-gradient block mb-3">{step.icon}</span>
+                  <span className="font-mono text-[10px] text-muted uppercase tracking-widest block mb-2">{step.label}</span>
+                  <p className="text-foreground/70 text-sm leading-relaxed">{step.text}</p>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Content */}
-        <section className="px-6 md:px-12 lg:px-24 py-16 md:py-24">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+        <section className="max-w-5xl mx-auto px-6 md:px-12 py-16 md:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+            {/* Left — Description */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -145,43 +210,26 @@ export default function ProjectPage() {
               transition={{ duration: 0.6 }}
               className="lg:col-span-2"
             >
-              <h2 className="font-display text-2xl font-bold mb-6">
+              <span className="font-mono text-xs uppercase tracking-widest mb-4 block text-gradient">
                 À propos
-              </h2>
-              <p className="text-foreground/60 text-lg leading-relaxed">
+              </span>
+              <div className="gradient-line max-w-[60px] mb-6" />
+              <p className="text-foreground/70 text-lg leading-relaxed">
                 {project.longDescription}
               </p>
 
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-xl bg-accent text-background font-display font-semibold hover:bg-accent/90 transition-colors"
-                >
-                  Visiter le site
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
-                    <path
-                      d="M5 15L15 5M15 5H5M15 5V15"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </a>
-              )}
             </motion.div>
 
+            {/* Right — Features + Tags */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <h3 className="font-display text-lg font-semibold mb-4 text-foreground/70">
+              <span className="font-mono text-xs text-muted uppercase tracking-widest mb-4 block">
                 Fonctionnalités
-              </h3>
+              </span>
               <ul className="space-y-3">
                 {project.features.map((feature, i) => (
                   <motion.li
@@ -190,27 +238,23 @@ export default function ProjectPage() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.05 }}
-                    className="flex items-start gap-3 text-foreground/50"
+                    className="flex items-start gap-3 text-foreground/60"
                   >
-                    <span className="text-accent mt-1.5">
-                      <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-                        <rect width="12" height="12" rx="2" />
-                      </svg>
-                    </span>
+                    <div className={`w-1.5 h-1.5 rounded-full mt-2 bg-gradient-to-r ${project.gradient} flex-shrink-0`} />
                     <span className="text-sm">{feature}</span>
                   </motion.li>
                 ))}
               </ul>
 
-              <div className="mt-8 pt-8 border-t border-black/5">
-                <h3 className="font-display text-lg font-semibold mb-4 text-foreground/70">
+              <div className="mt-8 pt-8 border-t border-[var(--border)]">
+                <span className="font-mono text-xs text-muted uppercase tracking-widest mb-4 block">
                   Tags
-                </h3>
+                </span>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="font-mono text-xs px-3 py-1.5 rounded-md bg-black/5 text-foreground/40"
+                      className="font-mono text-xs px-3 py-1.5 rounded-md pill-gradient text-muted"
                     >
                       {tag}
                     </span>
@@ -222,50 +266,67 @@ export default function ProjectPage() {
         </section>
 
         {/* Other projects */}
-        <section className="px-6 md:px-12 lg:px-24 py-16 border-t border-black/5">
-          <h2 className="font-display text-2xl font-bold mb-10">
-            Autres projets
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {otherProjects.map((p, i) => (
-              <motion.div
-                key={p.slug}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Link href={`/projets/${p.slug}`}>
-                  <div className="project-card group bg-card border border-black/5 rounded-xl overflow-hidden">
-                    <div className="p-1.5">
-                      <div
-                        className={`w-full aspect-[16/9] rounded-lg bg-gradient-to-br ${p.gradient} opacity-20`}
-                      />
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-display font-bold text-lg group-hover:text-accent transition-colors">
-                        {p.title}
-                      </h3>
-                      <p className="text-sm text-foreground/40 mt-1">{p.type}</p>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        {otherProjects.length > 0 && (
+          <section className="section-light">
+            <div className="max-w-5xl mx-auto px-6 md:px-12 py-16">
+              <span className="font-mono text-xs uppercase tracking-widest mb-3 block text-gradient">
+                Autres projets
+              </span>
+              <h2 className="font-sans text-2xl font-semibold tracking-heading mb-10">
+                Explorer
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {otherProjects.map((p, i) => (
+                  <motion.div
+                    key={p.slug}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.08 }}
+                  >
+                    <Link href={`/projets/${p.slug}`}>
+                      <div className="group bg-background rounded-xl overflow-hidden shadow-border card-glow gradient-border">
+                        {/* Preview */}
+                        <div className="relative w-full aspect-[16/9] overflow-hidden bg-[var(--surface)]">
+                          {p.screenshot ? (
+                            <Image
+                              src={p.screenshot}
+                              alt={p.title}
+                              fill
+                              className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                            />
+                          ) : (
+                            <div className={`absolute inset-0 bg-gradient-to-br ${p.gradient} opacity-15`} />
+                          )}
+                        </div>
+                        <div className="p-4">
+                          <h3 className="font-sans font-semibold tracking-subheading group-hover:text-gradient transition-colors">
+                            {p.title}
+                          </h3>
+                          <p className="text-xs text-muted mt-1">{p.type}</p>
+                        </div>
+                      </div>
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Footer */}
-        <div className="px-6 md:px-12 lg:px-24 py-8 border-t border-black/5 flex flex-col md:flex-row items-center justify-between gap-4">
-          <Link href="/" className="font-display font-bold text-lg tracking-tighter">
-            <span className="text-accent">palam</span>
-            <span className="text-violet">.me</span>
-          </Link>
-          <span className="font-mono text-xs text-foreground/30">
-            © 2025 François Palamara
-          </span>
+        <div className="section-dark">
+          <div className="max-w-5xl mx-auto px-6 md:px-12 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <Link href="/" className="font-sans font-semibold text-lg tracking-heading text-white">
+              palam<span className="text-gradient">.me</span>
+            </Link>
+            <span className="font-mono text-xs text-white/20">
+              © 2025 François Palamara
+            </span>
+          </div>
         </div>
       </main>
+      </PageTransition>
     </>
   );
 }

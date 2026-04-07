@@ -2,8 +2,9 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { t, translations, type Locale } from "@/lib/i18n";
 
-export default function Hero() {
+export default function Hero({ locale }: { locale: Locale }) {
   return (
     <section className="relative min-h-screen flex flex-col justify-center items-center px-6 md:px-12 pt-28 pb-24 overflow-hidden">
       {/* Animated gradient orbs */}
@@ -37,7 +38,7 @@ export default function Hero() {
               initial={{ y: 80, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="font-sans font-semibold text-6xl md:text-8xl tracking-display leading-[1.05]"
+              className="font-sans font-semibold text-4xl md:text-8xl tracking-display leading-[1.05]"
             >
               François
             </motion.h1>
@@ -47,7 +48,7 @@ export default function Hero() {
               initial={{ y: 80, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="font-sans font-semibold text-6xl md:text-8xl tracking-display leading-[1.05] text-gradient-animated"
+              className="font-sans font-semibold text-4xl md:text-8xl tracking-display leading-[1.05] text-gradient-animated"
             >
               Palamara
             </motion.h1>
@@ -68,10 +69,10 @@ export default function Hero() {
             transition={{ delay: 0.9, duration: 0.6 }}
             className="text-lg md:text-xl text-muted max-w-lg leading-relaxed mb-8"
           >
-            Junior Dev, Senior en idées, créateur compulsif.
+            {t(locale, "hero.tagline")}
             <br />
             <span className="text-foreground font-medium">
-              Je construis avec l&apos;IA ce que j&apos;imagine depuis 20 ans.
+              {t(locale, "hero.subtitle")}
             </span>
           </motion.p>
 
@@ -82,7 +83,7 @@ export default function Hero() {
             transition={{ delay: 1.1, duration: 0.5 }}
             className="flex flex-wrap gap-2"
           >
-            {["Vibecoder", "IA Specialist", "Musique Électronique", "Créateur", "Plume Créative"].map(
+            {(translations[locale].hero.tags as readonly string[]).map(
               (tag, i) => (
                 <motion.span
                   key={tag}
@@ -109,13 +110,13 @@ export default function Hero() {
               className="relative bg-foreground text-background px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 overflow-hidden group"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <span className="relative z-10 group-hover:text-white transition-colors duration-300">Voir les projets</span>
+              <span className="relative z-10 group-hover:text-white transition-colors duration-300">{t(locale, "hero.cta1")}</span>
             </a>
             <a
               href="#contact"
               className="px-6 py-2.5 rounded-lg text-sm font-medium shadow-ring text-foreground hover:bg-[var(--surface)] transition-colors duration-200"
             >
-              Me contacter
+              {t(locale, "hero.cta2")}
             </a>
           </motion.div>
         </div>
@@ -149,7 +150,7 @@ export default function Hero() {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
       >
         <span className="font-mono text-[11px] text-muted tracking-widest uppercase">
-          Scroll
+          {t(locale, "hero.scroll")}
         </span>
         <motion.div
           animate={{ y: [0, 6, 0] }}

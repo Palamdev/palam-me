@@ -1,0 +1,16 @@
+{
+  "name": "palam.me — François Palamara",
+  "short_name": "palam.me",
+  "description": "Développeur & Créateur — 20 ans de musique électronique, maintenant je construis avec l'IA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

@@ -11,6 +11,8 @@ export interface Project {
   link?: string;
   gradient: string;
   video?: string;
+  screenshot?: string;
+  metrics?: { value: string; label: string }[];
   features: string[];
   visibility?: string;
 }
@@ -23,7 +25,7 @@ export const projects: Project[] = [
     description:
       "Portail d'information sur les addictions. Annuaire des centres, guides pratiques, accompagnement.",
     longDescription:
-      "Déclic Sobriété est un portail d'information complet sur les addictions — alcool, drogues, médicaments, jeux, écrans. Le site propose un annuaire des centres de soins en France, des guides pratiques par addiction, un espace Q&A communautaire et des ressources pour les proches. Un projet né de la conviction que l'information et l'orientation sont les premiers pas vers le rétablissement.",
+      "Déclic Sobriété est un portail d'information complet sur les addictions — alcool, drogues, médicaments, jeux, écrans. Le site propose un annuaire des centres de soins en France, des guides pratiques par addiction, un espace Q&A communautaire et des ressources pour les proches.",
     tags: ["Website", "Santé", "Communauté"],
     year: "2025",
     status: "En ligne",
@@ -31,6 +33,7 @@ export const projects: Project[] = [
     link: "https://declic-sobriete.fr",
     gradient: "from-blue-600 via-teal-500 to-emerald-400",
     video: "/declic.mp4",
+    screenshot: "/screenshots/declic-sobriete.png",
     features: [
       "Annuaire des centres de soins en France",
       "Guides pratiques par addiction",
@@ -41,13 +44,34 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "azzur-music",
+    title: "Azzur Music",
+    subtitle: "azzur-music.com",
+    description:
+      "Site officiel du label Azzur. Un label marseillais devenu une référence mondiale de la scène électronique, porté par Meloko et Konvex.",
+    longDescription:
+      "Azzur est un label de musique électronique fondé à Marseille par Meloko et Konvex, devenu mondialement connu et respecté dans la scène. Full of emotion, made for the dancefloor. J'ai eu le plaisir de concevoir et développer leur site internet et d'être leur label manager pendant 3 ans — gestion des releases, contrats, relations artistes et communication digitale.",
+    tags: ["Website", "Label", "Musique", "WordPress"],
+    year: "2022 — 2024",
+    status: "En ligne",
+    type: "Website",
+    link: "https://azzur-music.com",
+    gradient: "from-sky-400 via-blue-500 to-indigo-600",
+    screenshot: "/screenshots/azzur-music.png",
+    metrics: [
+      { value: "3", label: "ans label manager" },
+      { value: "∞", label: "emotion" },
+    ],
+    features: ["Design & développement WordPress", "Releases & discographie", "Crew & artistes", "Podcast intégré", "News & actualités"],
+  },
+  {
     slug: "sweet-music",
     title: "Sweet Music",
     subtitle: "sweetmusic.fr",
     description:
       "Plateforme de diffusion musicale électronique. 50M d'écoutes, 2500+ titres, 500K d'audience qualifiée.",
     longDescription:
-      "Sweet Music est une plateforme de diffusion de musique électronique fondée en 2014. Pendant près de 10 ans, elle a été le point de rencontre entre les labels les plus influents de la scène électronique et une audience passionnée. Plus de 2500 titres mis en ligne, 50 millions d'écoutes cumulées, et une communauté de 500 000 auditeurs qualifiés.",
+      "Sweet Music est une plateforme de diffusion de musique électronique fondée en 2014. Pendant près de 10 ans, elle a été le point de rencontre entre les labels les plus influents de la scène électronique et une audience passionnée.",
     tags: ["Website", "Streaming", "Musique"],
     year: "2014 — 2023",
     status: "En ligne",
@@ -55,34 +79,16 @@ export const projects: Project[] = [
     link: "https://sweetmusic.fr",
     gradient: "from-orange-500 via-pink-500 to-purple-600",
     video: "/sweet.mp4",
+    screenshot: "/screenshots/sweet-music.png",
+    metrics: [
+      { value: "50M", label: "écoutes" },
+      { value: "2500+", label: "titres" },
+      { value: "500K", label: "audience" },
+    ],
     features: [
       "Streaming de musique électronique",
       "Curation de labels internationaux",
-      "Rédaction d'articles & communiqués",
       "Graphisme & développement complet",
-      "500K d'audience qualifiée",
-      "50M d'écoutes en 2024",
-    ],
-  },
-  {
-    slug: "watch-music",
-    title: "Watch Music",
-    subtitle: "Extension Chrome",
-    description:
-      "Extension Chrome qui permet de télécharger facilement des vidéos YouTube.",
-    longDescription:
-      "Watch Music est une extension Chrome qui simplifie le téléchargement de vidéos YouTube. Interface minimaliste, un clic suffit. Pensée pour les DJs et les passionnés de musique qui veulent sauvegarder du contenu pour une écoute offline.",
-    tags: ["Extension Chrome", "YouTube", "Téléchargement"],
-    year: "2025",
-    status: "En cours",
-    type: "Extension Chrome",
-    gradient: "from-red-500 via-rose-500 to-pink-500",
-    video: "/watchmusic.mov",
-    features: [
-      "Téléchargement en un clic",
-      "Interface minimaliste",
-      "Conversion audio/vidéo",
-      "Pensé pour les DJs & musiciens",
     ],
   },
   {
@@ -92,106 +98,98 @@ export const projects: Project[] = [
     description:
       "Mon site portfolio. Toutes mes créations, mon parcours, mes projets — centralisés en un seul endroit.",
     longDescription:
-      "palam.me est mon site portfolio personnel. Construit avec Next.js, Tailwind CSS et Framer Motion, il centralise tout ce que je crée : sites web, extensions, projets dev. Un hub pour montrer mon parcours de 20 ans dans la musique électronique et ma transition vers le développement avec l'IA. Designé et développé par moi-même avec l'aide de Claude AI.",
+      "palam.me est mon site portfolio personnel. Construit avec Next.js, Tailwind CSS et Framer Motion, il centralise tout ce que je crée. Designé et développé par moi-même avec l'aide de Claude AI.",
     tags: ["Website", "Portfolio", "Next.js"],
     year: "2025",
     status: "En ligne",
     type: "Website",
     link: "https://palam.me",
-    gradient: "from-accent via-lime-400 to-emerald-500",
+    gradient: "from-blue-500 via-violet-500 to-purple-600",
     video: "/palame.mp4",
+    screenshot: "/screenshots/palam-me.png",
     features: [
-      "Design dark mode premium",
-      "Animations fluides (Framer Motion)",
-      "Preloader animé",
-      "Cursor custom interactif",
-      "Pages projet dédiées",
-      "Responsive & optimisé",
+      "Design Vercel + Apple",
+      "Animations Framer Motion",
+      "Dark/Light mode",
+      "Cursor custom",
     ],
   },
   {
-    slug: "booking-platform",
-    title: "Booking Platform",
-    subtitle: "Plateforme de réservation",
+    slug: "dpitch",
+    title: "Dpitch",
+    subtitle: "dpitch.fr",
     description:
-      "Plateforme de booking pour DJs et artistes. Gestion des dates, contrats et calendriers.",
-    longDescription: "Plateforme de booking complète pour DJs et artistes de musique électronique.",
-    tags: ["Web App", "Booking", "SaaS"],
+      "Outil web + extension Chrome pour pitcher/dépitcher de la musique. Colle un lien YouTube, ajuste le pitch, redécouvre.",
+    longDescription:
+      "Dpitch est un outil musical unique : dans un monde où la musique électronique accélère, Dpitch propose de ralentir pour redécouvrir. L'utilisateur colle un lien YouTube, le son se lance, il ajuste le pitch avec un fader. Inclut une extension Chrome qui injecte le pitch fader directement dans YouTube. Radio, News, et Tool réunis dans une SPA élégante.",
+    tags: ["Web App", "Extension", "YouTube", "Musique"],
     year: "2025",
     status: "En cours",
-    type: "Web App",
-    gradient: "from-purple-500 via-indigo-500 to-blue-600",
-    features: ["Gestion de calendrier", "Contrats automatisés", "Dashboard artiste"],
+    type: "Web App + Extension",
+    gradient: "from-[#0E2845] via-[#C8A44E] to-[#2D8B78]",
+    screenshot: "/screenshots/dpitch.png",
+    features: ["Pitch fader ±8/±16%", "Extension Chrome YouTube", "Détection BPM auto", "Partage via URL", "Radio & News intégrées"],
   },
   {
-    slug: "music-discovery",
-    title: "Music Discovery",
-    subtitle: "Découverte musicale IA",
+    slug: "watch-music",
+    title: "Watch Music",
+    subtitle: "App Desktop",
     description:
-      "Moteur de découverte musicale propulsé par l'IA. Recommandations personnalisées basées sur tes goûts.",
-    longDescription: "Music Discovery utilise l'IA pour proposer des recommandations musicales personnalisées.",
-    tags: ["IA", "Musique", "API"],
+      "App desktop pour télécharger et organiser la musique depuis YouTube. Morceau ou playlist entière, en un clic.",
+    longDescription:
+      "Watch Music est une app desktop qui simplifie le téléchargement de musique depuis YouTube. Interface minimaliste, téléchargement de morceaux ou playlists complètes. Pensée pour les DJs et les passionnés de musique qui veulent sauvegarder du contenu pour une écoute offline.",
+    tags: ["App Desktop", "YouTube", "Musique"],
     year: "2025",
     status: "En cours",
-    type: "Web App",
-    gradient: "from-cyan-500 via-blue-500 to-violet-600",
-    features: ["Recommandations IA", "Intégration Spotify", "Playlists automatiques"],
+    type: "App Desktop",
+    gradient: "from-red-500 via-rose-500 to-pink-500",
+    video: "/watchmusic.mov",
+    screenshot: "/screenshots/watch-music.png",
+    features: [
+      "Téléchargement en un clic",
+      "Playlists entières",
+      "Historique & collection",
+      "Pensé pour les DJs",
+    ],
   },
   {
-    slug: "event-manager",
-    title: "Event Manager",
-    subtitle: "Gestion événementielle",
+    slug: "music-uploader",
+    title: "Music Uploader",
+    subtitle: "app.sweetmusic.fr",
     description:
-      "Outil de gestion d'événements. Billetterie, guest lists, logistique en un seul dashboard.",
-    longDescription: "Event Manager centralise toute la gestion événementielle.",
-    tags: ["Web App", "Event", "Dashboard"],
-    year: "2024",
+      "Plateforme pour blogs musicaux. Upload simultané sur SoundCloud, YouTube et WordPress en un clic. Back-office complet.",
+    longDescription:
+      "Music Uploader est une plateforme conçue pour les blogs musicaux qui permet de publier un morceau sur 3 plateformes en même temps — SoundCloud, YouTube et WordPress. Back-office admin avec dashboard, gestion des soumissions, scheduler, overlay automatique des covers, conversion audio, et pages clients dédiées. Déployé sur Railway avec volume persistant.",
+    tags: ["Web App", "SaaS", "Musique", "Node.js"],
+    year: "2025",
     status: "En ligne",
+    type: "Web App",
+    link: "https://app.sweetmusic.fr",
+    gradient: "from-pink-500 via-rose-500 to-red-500",
+    metrics: [
+      { value: "3", label: "plateformes" },
+      { value: "1", label: "clic" },
+    ],
+    features: ["Upload SoundCloud + YouTube + WordPress", "Back-office admin", "Pages clients dédiées", "Overlay cover automatique", "Conversion audio auto", "Scheduler intégré"],
+  },
+  {
+    slug: "event-booking",
+    title: "Event Promoter & Booking Manager",
+    subtitle: "Gestion événementielle & bookings",
+    description:
+      "Organisation d'événements et gestion des bookings pour clubs. Logistique, artistes, calendriers.",
+    longDescription:
+      "Outil de gestion complet pour l'organisation d'événements et le booking d'artistes pour des clubs. Calendrier partagé, gestion des contrats, coordination logistique, suivi des dates et des confirmations.",
+    tags: ["Web App", "Event", "Booking", "Clubs"],
+    year: "2024 — 2025",
+    status: "En cours",
     type: "Web App",
     gradient: "from-amber-500 via-orange-500 to-red-500",
-    features: ["Billetterie intégrée", "Guest lists", "Reporting"],
-  },
-  {
-    slug: "vinyl-tracker",
-    title: "Vinyl Tracker",
-    subtitle: "Collection de vinyles",
-    description:
-      "App pour cataloguer et suivre sa collection de vinyles. Scan, wishlist, valeur estimée.",
-    longDescription: "Vinyl Tracker permet de gérer et suivre sa collection de vinyles.",
-    tags: ["Mobile", "Collection", "Musique"],
-    year: "2024",
-    status: "En ligne",
-    type: "App Mobile",
-    gradient: "from-stone-600 via-stone-500 to-amber-700",
-    features: ["Scan de vinyles", "Estimation de valeur", "Wishlist communautaire"],
-  },
-  {
-    slug: "sound-brand",
-    title: "Sound Brand",
-    subtitle: "Identité sonore",
-    description:
-      "Création d'identités sonores pour marques. Jingles, ambiances, sound design sur mesure.",
-    longDescription: "Sound Brand propose des identités sonores complètes pour les marques.",
-    tags: ["Audio", "Branding", "Création"],
-    year: "2023",
-    status: "En ligne",
-    type: "Service",
-    gradient: "from-fuchsia-500 via-pink-500 to-rose-500",
-    features: ["Jingles sur mesure", "Ambiances sonores", "Sound design"],
-  },
-  {
-    slug: "mix-archive",
-    title: "Mix Archive",
-    subtitle: "Archive de DJ sets",
-    description:
-      "Bibliothèque de DJ sets et podcasts. Archivage, streaming et partage de mixes.",
-    longDescription: "Mix Archive est une plateforme d'archivage de DJ sets.",
-    tags: ["Website", "Streaming", "Archive"],
-    year: "2023",
-    status: "En ligne",
-    type: "Website",
-    gradient: "from-emerald-500 via-teal-500 to-cyan-600",
-    features: ["Streaming de mixes", "Archivage automatique", "Partage social"],
+    metrics: [
+      { value: "200+", label: "événements" },
+      { value: "10+", label: "clubs" },
+    ],
+    features: ["Calendrier bookings", "Gestion des contrats", "Logistique événementielle", "Dashboard club"],
   },
 ];
 
